@@ -1,4 +1,4 @@
-(ns aoc-2026.core
+(ns aoc-2026.day01
   (:require [aoc-2026.util :as util]))
 
 (def ids (->> (util/input->lines "2026/day/1/input")
