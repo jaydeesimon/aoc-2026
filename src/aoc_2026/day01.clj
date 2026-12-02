@@ -12,9 +12,7 @@
        (reduce *)))
 
 ;; Part 1
-(let [most-common-sort-fn >]
-  (multiply-ids most-common-sort-fn))
+(multiply-ids >)
 
 ;; Part 2
-(let [least-common-sort-fn <]
-  (multiply-ids least-common-sort-fn))
+(multiply-ids <)
