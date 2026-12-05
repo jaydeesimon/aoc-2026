@@ -30,3 +30,25 @@
 
 ;; Part 1
 (distance \r input)
+
+;; Part 2
+(let [start-color    \r
+      initial-counts (frequencies input)]
+  (loop [remaining-input      (seq input)
+         current-color      start-color
+         distance-so-far    0
+         remaining-counts   initial-counts]
+    (if (nil? remaining-input)
+      distance-so-far
+      (let [available-colors (->> remaining-counts
+                                  (filter (fn [[_ count]]
+                                            (pos? count)))
+                                  (map first))
+            next-color       (apply max-key
+                                    #(color-distance current-color %)
+                                    available-colors)
+            step-distance    (color-distance current-color next-color)]
+        (recur (next remaining-input)
+               next-color
+               (+ distance-so-far step-distance)
+               (update remaining-counts next-color dec))))))
