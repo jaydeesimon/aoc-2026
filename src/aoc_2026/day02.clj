@@ -34,10 +34,10 @@
 ;; Part 2
 (let [start-color    \r
       initial-counts (frequencies input)]
-  (loop [remaining-input      (seq input)
-         current-color      start-color
-         distance-so-far    0
-         remaining-counts   initial-counts]
+  (loop [remaining-input  (seq input)
+         current-color    start-color
+         distance-so-far  0
+         remaining-counts initial-counts]
     (if (nil? remaining-input)
       distance-so-far
       (let [available-colors (->> remaining-counts
